@@ -1,5 +1,5 @@
 import subprocess
-from utilities.management_of.resources.operating_system.paths.path_management import relative_to_absolute_path
+from utilities.management_of.resources.operating_system.files.paths.path_management import relative_to_absolute_path
 from utilities.management_of.resources.data.process.without_transformation.persistence.storage.storage_management import open_string
 
 
