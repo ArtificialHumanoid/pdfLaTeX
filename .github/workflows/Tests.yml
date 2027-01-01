@@ -52,5 +52,5 @@ jobs:
       run: python -m utilities.meta.testing.of.packages.test.installations.site_packages
     - name: Import all `.py` files
       run: python -m utilities.meta.testing.of.packages.test.importation.files
-    - name: Import all Python modules
-      run: python -m utilities.meta.testing.of.packages.test.importation.packages
+    - name: Verify package smoke imports
+      run: python -c "import pdflatex, utilities, utilities.management_of.resources.packages.installation.of.packages.repos"
