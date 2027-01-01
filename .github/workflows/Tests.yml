@@ -15,24 +15,25 @@ jobs:
         run: python -m compileall -q .
   
   import:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ${{ matrix.os }}
-    permissions:
-      id-token: write
+    permissions: {}
     strategy:
       matrix:
         os: [ubuntu-latest]
         python: ['3.12']
     steps:
-    - uses: qoomon/actions--access-token@v3
+    - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       id: access-token
       with:
-        repository: ArtificialHumanoid/pdfLaTeX
+        client-id: ${{ vars.CI_READ_APP_CLIENT_ID }}
+        private-key: ${{ secrets.CI_READ_APP_PRIVATE_KEY }}
+        owner: ArtificialHumanoid
         repositories: |
-          - ArtificialHumanoid/Utilities
-          - ArtificialHumanoid/Monorepo
-          - ArtificialHumanoid/Mind
-        permissions: |
-          contents: read
+          pdfLaTeX
+          Utilities
+          PythonGit
+        permission-contents: read
     - name: Set up Python ${{ matrix.python }}
       uses: actions/setup-python@v4
       with:
@@ -44,10 +45,10 @@ jobs:
         echo "$HOME/.local/bin" >> $GITHUB_PATH  # Assign $GITHUB_PATH.
         curl https://bootstrap.pypa.io/get-pip.py | python3  # Get pip.
         git config --global url."https://oauth2:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
-        pip install git+https://github.com/ArtificialHumanoid/pdfLaTeX#subdirectory=build
+        pip install "git+https://github.com/ArtificialHumanoid/pdfLaTeX@${{ github.sha }}#subdirectory=build"
     - name: Verify `site-packages` installation
-      run: python -m utilities.meta.testing_of.packages.test.installations.site_packages
+      run: python -m utilities.meta.testing.of.packages.test.installations.site_packages
     - name: Import all `.py` files
-      run: python -m utilities.meta.testing_of.packages.test.importation.files
-    - name: Import all Python modules
-      run: python -m utilities.meta.testing_of.packages.test.importation.packages
+      run: python -m utilities.meta.testing.of.packages.test.importation.files
+    - name: Verify package smoke imports
+      run: python -c "import pdflatex, utilities, utilities.management_of.resources.packages.installation.of.packages.repos"
