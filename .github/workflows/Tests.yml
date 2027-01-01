@@ -32,8 +32,6 @@ jobs:
         repositories: |
           pdfLaTeX
           Utilities
-          Monorepo
-          Mind
           PythonGit
         permission-contents: read
     - name: Set up Python ${{ matrix.python }}
